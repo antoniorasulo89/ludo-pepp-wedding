@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ludovica & Pepp — 5 Giugno 2027</title>
+  <meta name="description" content="Matrimonio di Ludovica & Pepp — 5 Giugno 2027. Conferma la tua presenza e scopri tutti i dettagli dell'evento.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">L & P</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Apri menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#storia">La Nostra Storia</a></li>
+        <li><a href="#evento">Info Evento</a></li>
+        <li><a href="#rsvp">RSVP</a></li>
+        <li><a href="#lista">Lista Nozze</a></li>
+        <li><a href="#dresscode">Dress Code</a></li>
+        <li><a href="#galleria">Galleria</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contatti">Contatti</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 1. HERO / HOME -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80" alt="Coppia romantica al tramonto" class="hero-img">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Si sposano</p>
+      <h1 class="hero-names">
+        <span class="hero-name-script">Ludovica</span>
+        <span class="hero-ampersand">&</span>
+        <span class="hero-name-script">Pepp</span>
+      </h1>
+      <p class="hero-date">5 Giugno 2027</p>
+      <div class="countdown" id="countdown">
+        <div class="countdown-unit">
+          <span class="countdown-number" id="cd-days">---</span>
+          <span class="countdown-label">giorni</span>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-unit">
+          <span class="countdown-number" id="cd-hours">--</span>
+          <span class="countdown-label">ore</span>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-unit">
+          <span class="countdown-number" id="cd-minutes">--</span>
+          <span class="countdown-label">minuti</span>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-unit">
+          <span class="countdown-number" id="cd-seconds">--</span>
+          <span class="countdown-label">secondi</span>
+        </div>
+      </div>
+      <p class="hero-quote">"L'amore è l'unica cosa che cresce quando la si dona"</p>
+      <div class="hero-cta">
+        <a href="#rsvp" class="btn btn-primary">Conferma Presenza</a>
+        <a href="#evento" class="btn btn-outline">Dettagli Evento</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scorri</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- 2. LA NOSTRA STORIA -->
+  <section class="section section-alt" id="storia">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-kicker">Il nostro percorso</span>
+        <h2 class="section-title">La Nostra Storia</h2>
+        <p class="section-subtitle">Da un incontro casuale a una storia d'amore che continua ogni giorno</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-line"></div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-year">2019</span>
+            <h3>Il Primo Incontro</h3>
+            <p>Un caffè pomeridiano che non doveva durare mezz'ora. Ci siamo guardati negli occhi e il tempo si è fermato. Da quel momento, ogni giorno è stato un'avventura.</p>
+            <img src="https://images.unsplash.com/photo-1529551739587-e242c564f727?auto=format&fit=crop&w=600&q=80" alt="Primo incontro" class="timeline-img">
+          </div>
+        </div>
+
+        <div class="timeline-item timeline-item--right reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-year">2020</span>
+            <h3>Il Primo Viaggio Insieme</h3>
+            <p>La Costiera Amalfitana, il sole, il mare e la consapevolezza che volevamo esplorare il mondo insieme. Da quel viaggio è nata la nostra tradizione.</p>
+            <img src="https://images.unsplash.com/photo-1455587734955-081b22074882?auto=format&fit=crop&w=600&q=80" alt="Primo viaggio insieme" class="timeline-img">
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-year">2022</span>
+            <h3>Ci Siamo Sposati (civilmente)</h3>
+            <p>Un "sì" intimo davanti ai nostri genitori. Un pranzo semplice, un brindisi con le lacrime agli occhi. Il primo passo verso la nostra famiglia.</p>
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="Sposi civili" class="timeline-img">
+          </div>
+        </div>
+
+        <div class="timeline-item timeline-item--right reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-year">2024</span>
+            <h3>La Proposta</h3>
+            <p>Sotto le stelle, con un anello che racconta la nostra storia. "Vuoi sposarmi davanti a tutti?" Il "sì" più bello della nostra vita.</p>
+            <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=600&q=80" alt="Proposta di matrimonio" class="timeline-img">
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot timeline-dot--active"></div>
+          <div class="timeline-card timeline-card--active">
+            <span class="timeline-year">2027</span>
+            <h3>Il Grande Giorno</h3>
+            <p>5 Giugno 2027. Il giorno in cui festeggiamo il nostro amore con voi. Vi aspettiamo per creare insieme il ricordo più bello.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INFO EVENTO -->
+  <section class="section" id="evento">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-kicker">Tutti i dettagli</span>
+        <h2 class="section-title">Info Evento</h2>
+        <p class="section-subtitle">Tutto quello che devi sapere per il grande giorno</p>
+      </div>
+
+      <div class="event-grid">
+        <!-- CERIMONIA -->
+        <div class="event-card reveal">
+          <div class="event-card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M18 2H6a2 2 0 0 0-2 2v16l8-4 8 4V4a2 2 0 0 0-2-2z"/>
+            </svg>
+          </div>
+          <span class="event-card-label">Cerimonia Religiosa</span>
+          <h3 class="event-card-title">Chiesa Conventuale<br>Santa Maria Delle Grazie</h3>
+          <div class="event-card-details">
+            <div class="event-detail">
+              <span class="event-detail-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </span>
+              <div>
+                <strong>5 Giugno 2027</strong>
+                <span>ore 15:00</span>
+              </div>
+            </div>
+            <div class="event-detail">
+              <span class="event-detail-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <div>
+                <strong>Via S. Francesco D'Assisi, 45</strong>
+                <span>80014 Giugliano in Campania (NA)</span>
+              </div>
+            </div>
+            <div class="event-detail">
+              <span class="event-detail-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <div>
+                <strong>Arrivate 15-20 minuti prima</strong>
+                <span>Il posto è accessibile per chi ha difficoltà motorie</span>
+              </div>
+            </div>
+          </div>
+          <div class="event-map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3048.123!2d14.205!3d40.933!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDU1JzU5LjIiTiAxNMKwMTInMTguMCJF!5e0!3m2!1sit!2sit!4v1" width="100%" height="200" style="border:0; border-radius: 8px;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <!-- RICEVIMENTO -->
+        <div class="event-card reveal">
+          <div class="event-card-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 21h18M3 7v1a3 3 0 0 0 6 0V7m0 0h6m-6 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3m0 0v1a3 3 0 0 0 6 0V7m-6 0H3"/>
+            </svg>
+          </div>
+          <span class="event-card-label">Ricevimento</span>
+          <h3 class="event-card-title">Hotel Raito<br>Amalfi Coast</h3>
+          <div class="event-card-details">
+            <div class="event-detail">
+              <span class="event-detail-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </span>
+              <div>
+                <strong>5 Giugno 2027</strong>
+                <span>Aperitivo ore 18:00 — Cena ore 20:00</span>
+              </div>
+            </div>
+            <div class="event-detail">
+              <span class="event-detail-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <div>
+                <strong>Via Nuova Raito, 9</strong>
+                <span>84019 Vietri sul Mare (SA)</span>
+              </div>
+            </div>
+            <div class="event-detail">
+              <span class="event-detail-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13"/><polygon points="23 7 16 12 16 2 23 7"/></svg>
+              </span>
+              <div>
+                <strong>Parcheggio disponibile</strong>
+                <span>Seguite le indicazioni all'ingresso della location</span>
+              </div>
+            </div>
+          </div>
+          <div class="event-map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3048.123!2d14.905!3d40.693!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQxJzM0LjgiTiAxNMKwNTQnMTguMCJF!5e0!3m2!1sit!2sit!4v1" width="100%" height="200" style="border:0; border-radius: 8px;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. RSVP -->
+  <section class="section section-alt" id="rsvp">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-kicker">Conferma la tua presenza</span>
+        <h2 class="section-title">RSVP</h2>
+        <p class="section-subtitle">Facci sapere se potrai esserci! La tua presenza è il regalo più bello.</p>
+      </div>
+
+      <div class="rsvp-wrapper reveal">
+        <form class="rsvp-form" id="rsvpForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="guestName">Nome e Cognome *</label>
+              <input type="text" id="guestName" name="guestName" required placeholder="Mario Rossi">
+            </div>
+            <div class="form-group">
+              <label for="guestPlusOne">Accompagnatore (opzionale)</label>
+              <input type="text" id="guestPlusOne" name="guestPlusOne" placeholder="Maria Rossi">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Parteciperai? *</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="attendance" value="yes" required>
+                <span class="radio-custom"></span>
+                <span>Con piacere, ci sarò!</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="attendance" value="no">
+                <span class="radio-custom"></span>
+                <span>Non potrò esserci, mi dispiace</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group" id="dietaryGroup">
+            <label for="dietary">Intolleranze o esigenze alimentari</label>
+            <textarea id="dietary" name="dietary" rows="3" placeholder="Es. vegetariano, celiaco, allergie specifiche..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="song">Canzone che vorresti ballare (opzionale)</label>
+            <input type="text" id="song" name="song" placeholder="La canzone che ti fa venire voglia di ballare">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            <span>Invia Risposta</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
+
+        <div class="rsvp-success" id="rsvpSuccess" hidden>
+          <div class="success-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3>Grazie!</h3>
+          <p>La tua risposta è stata registrata. Non vediamo l'ora di festeggiare con te!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. LISTA NOZZE -->
+  <section class="section" id="lista">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-kicker">Un pensiero speciale</span>
+        <h2 class="section-title">Lista Nozze</h2>
+      </div>
+
+      <div class="lista-content reveal">
+        <div class="lista-message">
+          <p class="lista-lead">Il regalo più grande per noi è la vostra presenza. Vedervi festeggiare con noi è tutto ciò che desideriamo.</p>
+          <p>Per chi volesse fare un pensiero, abbiamo pensato ad alcune opzioni:</p>
+        </div>
+
+        <div class="lista-options">
+          <div class="lista-option">
+            <div class="lista-option-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h4>Lista Amazon</h4>
+            <p>Un contributo per la nostra casa nuova</p>
+            <a href="#" class="btn btn-small btn-outline" target="_blank">Scopri la lista</a>
+          </div>
+
+          <div class="lista-option">
+            <div class="lista-option-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h4>Luna di Miele</h4>
+            <p>Un contributo per il nostro viaggio da sogno</p>
+            <a href="#" class="btn btn-small btn-outline" target="_blank">Contribuisci</a>
+          </div>
+
+          <div class="lista-option">
+            <div class="lista-option-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <h4>Bomboniera Solidale</h4>
+            <p>Invece della bomboniera, una donazione a un'associazione che ci sta a cuore</p>
+            <a href="#" class="btn btn-small btn-outline" target="_blank">Scopri di più</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. DRESS CODE -->
+  <section class="section section-alt" id="dresscode">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-kicker">Come vestirsi</span>
+        <h2 class="section-title">Dress Code</h2>
+      </div>
+
+      <div class="dresscode-content reveal">
+        <div class="dresscode-main">
+          <div class="dresscode-badge">Semi-formale</div>
+          <p>Vi invitiamo a vestirevi in modo elegante ma comodo. La palette cromatica del matrimonio comprende tonalità di <strong>rosa antico, bianco e oro</strong>.</p>
+        </div>
+
+        <div class="dresscode-tips">
+          <div class="dresscode-tip">
+            <div class="dresscode-tip-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <div>
+              <h4>Cerimonia in Chiesa</h4>
+              <p>Spalle coperte per le signore, abiti che coprano le ginocchia per tutti. Evitate jeans e sneakers.</p>
+            </div>
+          </div>
+
+          <div class="dresscode-tip">
+            <div class="dresscode-tip-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <h4>Ricevimento</h4>
+              <p>Se il ricevimento è all'aperto, scarpe comode per erba e ghiaia. Portate un coprispalle per la sera.</p>
+            </div>
+          </div>
+
+          <div class="dresscode-tip">
+            <div class="dresscode-tip-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h4>Consiglio pratico</h4>
+              <p>Prevedete un ombrello elegante nel caso di pioggia. Se avete bisogno di indicazioni, contattateci pure!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dresscode-flowers">
+          <p><strong>Regali floreali:</strong> se preferite un contributo ai fiori invece di portare mazzi, fatecelo sapere con garbo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. GALLERIA -->
+  <section class="section" id="galleria">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-kicker">Ricordi indimenticabili</span>
+        <h2 class="section-title">Galleria</h2>
+        <p class="section-subtitle">Foto dal nostro percorso e, dopo il matrimonio, dalla giornata più bella</p>
+      </div>
+
+      <div class="gallery-grid reveal">
+        <div class="gallery-item gallery-item--wide">
+          <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80" alt="Coppia al tramonto" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1529634597503-139d3726fed5?auto=format&fit=crop&w=600&q=80" alt="Anelli nuziali" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="Momento romantico" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=600&q=80" alt="Location matrimonio" loading="lazy">
+        </div>
+        <div class="gallery-item gallery-item--wide">
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="Festa di matrimonio" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=600&q=80" alt="Dettagli matrimonio" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=600&q=80" alt="Fiori" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1521316730702-829a8e30dfd0?auto=format&fit=crop&w=600&q=80" alt="Coppia felice" loading="lazy">
+        </div>
+        <div class="gallery-item gallery-item--tall">
+          <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80" alt="Dettaglio abito" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1460978812857-470ed1c77af0?auto=format&fit=crop&w=600&q=80" alt="Coppia in natura" loading="lazy">
+        </div>
+      </div>
+
+      <div class="gallery-hashtag reveal">
+        <p>Condividi i tuoi scatti con <strong>#LudoAndPepp</strong></p>
+      </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" hidden>
+      <button class="lightbox-close" aria-label="Chiudi">&times;</button>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section class="section section-alt" id="faq">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-kicker">Domande frequenti</span>
+        <h2 class="section-title">FAQ</h2>
+      </div>
+
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Entro quando devo confermare la presenza?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer" hidden>
+            <p>Vi preghiamo di confermare entro il <strong>15 Aprile 2027</strong> per darci il tempo di organizzare ogni dettaglio.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>C'è una lista nozze? Dove posso trovarla?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer" hidden>
+            <p>Sì! La trovi nella sezione <a href="#lista">Lista Nozze</a> del sito. Il regalo più bello è la vostra presenza, ma se volete fare un pensiero, avete diverse opzioni.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>I bambini sono invitati?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer" hidden>
+            <p>Assolutamente sì! I bambini sono i benvenuti. Non vediamo l'ora di festeggiare con tutta la famiglia.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Posso portare un accompagnatore?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer" hidden>
+            <p>Certo! Nel form RSVP potrai indicare il nome del tuo accompagnatore. Se hai dubbi, contattaci pure.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Ci sono hotel convenzionati?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer" hidden>
+            <p>Per i dettagli sugli alloggi, consultate la sezione <a href="#faq">Dove Dormire</a> o contattateci per consigli personalizzati nella zona di Vietri sul Mare e la Costiera Amalfitana.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Come arrivo alla location?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer" hidden>
+            <p>Le mappe con gli indirizzi esatti sono nella sezione <a href="#evento">Info Evento</a>. Per entrambe le location c'è parcheggio disponibile. Seguite le indicazioni all'arrivo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. DOVE DORMIRE -->
+  <section class="section" id="dormire">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-kicker">Per chi viene da fuori</span>
+        <h2 class="section-title">Dove Dormire</h2>
+        <p class="section-subtitle">Alcuni suggerimenti per prolungare il weekend sulla Costiera</p>
+      </div>
+
+      <div class="hotels-grid reveal">
+        <div class="hotel-card">
+          <div class="hotel-img">
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80" alt="Hotel Recommendation" loading="lazy">
+          </div>
+          <div class="hotel-info">
+            <h4>Hotel Raito</h4>
+            <p>Via Nuova Raito, 9 — Vietri sul Mare</p>
+            <span class="hotel-note">Location del ricevimento — camere riservate</span>
+          </div>
+        </div>
+
+        <div class="hotel-card">
+          <div class="hotel-img">
+            <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=600&q=80" alt="B&B Recommendation" loading="lazy">
+          </div>
+          <div class="hotel-info">
+            <h4>B&B La Costiera</h4>
+            <p>Via Roma, 22 — Vietri sul Mare</p>
+            <span class="hotel-note">A 5 minuti dalla chiesa — colazione inclusa</span>
+          </div>
+        </div>
+
+        <div class="hotel-card">
+          <div class="hotel-img">
+            <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=600&q=80" alt="Agriturismo Recommendation" loading="lazy">
+          </div>
+          <div class="hotel-info">
+            <h4>Agriturismo Il Bosco</h4>
+            <p>Località Fertilia — Giugliano in Campania</p>
+            <span class="hotel-note">Vista panoramica — ideale per famiglie</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hotels-cta reveal">
+        <p>Per prenotazioni e tariffe riservate, contattateci direttamente.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. CONTATTI -->
+  <section class="section section-alt" id="contatti">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-kicker">Siamo a disposizione</span>
+        <h2 class="section-title">Contatti</h2>
+        <p class="section-subtitle">Hai domande? Scrivici, siamo felici di aiutarti</p>
+      </div>
+
+      <div class="contact-grid reveal">
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <h4>Email</h4>
+          <a href="mailto:ludovicaepepp@matrimonio.it">ludovicaepepp@matrimonio.it</a>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <h4>Telefono</h4>
+          <a href="tel:+393331234567">+39 333 123 4567</a>
+          <span class="contact-note">Ludovica</span>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+          <h4>WhatsApp</h4>
+          <a href="https://wa.me/393331234567" target="_blank">Gruppo Aggiornamenti</a>
+          <span class="contact-note">Broadcast per news sul matrimonio</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-names">Ludovica & Pepp</p>
+      <p class="footer-date">5 Giugno 2027</p>
+      <p class="footer-tagline">Insieme per sempre</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
