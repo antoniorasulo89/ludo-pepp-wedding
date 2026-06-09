@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Matrimonio Ludovica & Pepp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <div class="admin-brand">
+        <span class="admin-logo">L & P</span>
+        <div>
+          <h1>Pannello di Modifica</h1>
+          <p>Modifica foto e contenuti del sito matrimonio</p>
+        </div>
+      </div>
+      <div class="admin-actions">
+        <button class="btn btn-outline-dark" id="btnPreview" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Anteprima
+        </button>
+        <button class="btn btn-primary" id="btnSave" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Salva
+        </button>
+        <button class="btn btn-gold" id="btnExport" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Esporta HTML
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <!-- NAV SEZIONI -->
+    <nav class="admin-nav" id="adminNav">
+      <button class="admin-nav-btn active" data-section="hero">Home / Hero</button>
+      <button class="admin-nav-btn" data-section="storia">La Nostra Storia</button>
+      <button class="admin-nav-btn" data-section="evento">Info Evento</button>
+      <button class="admin-nav-btn" data-section="rsvp">RSVP</button>
+      <button class="admin-nav-btn" data-section="lista">Lista Nozze</button>
+      <button class="admin-nav-btn" data-section="dresscode">Dress Code</button>
+      <button class="admin-nav-btn" data-section="galleria">Galleria</button>
+      <button class="admin-nav-btn" data-section="faq">FAQ</button>
+      <button class="admin-nav-btn" data-section="dormire">Dove Dormire</button>
+      <button class="admin-nav-btn" data-section="contatti">Contatti</button>
+      <button class="admin-nav-btn" data-section="footer">Footer</button>
+    </nav>
+
+    <!-- SEZIONI FORM -->
+    <div class="admin-content">
+
+      <!-- HERO -->
+      <section class="admin-section active" id="sec-hero">
+        <h2>Home / Hero</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nome Sposa</label>
+            <input type="text" data-field="brideName" value="Ludovica">
+          </div>
+          <div class="form-group">
+            <label>Nome Sposo</label>
+            <input type="text" data-field="groomName" value="Pepp">
+          </div>
+          <div class="form-group">
+            <label>Data del Matrimonio</label>
+            <input type="date" data-field="weddingDate" value="2027-06-05">
+          </div>
+          <div class="form-group full-width">
+            <label>Frase Romantica / Citazione</label>
+            <textarea data-field="heroQuote" rows="2">L'amore è l'unica cosa che cresce quando la si dona</textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Immagine Hero (URL)</label>
+            <div class="image-input">
+              <input type="url" data-field="heroImage" value="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80">
+              <button class="btn btn-small btn-outline-dark btn-upload" type="button">Carica da PC</button>
+              <input type="file" accept="image/*" class="file-input" data-target="heroImage">
+            </div>
+            <div class="image-preview" data-preview="heroImage"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STORIA -->
+      <section class="admin-section" id="sec-storia">
+        <h2>La Nostra Storia</h2>
+        <p class="section-desc">Modifica gli eventi della timeline. Ogni evento ha anno, titolo, testo e opzionale foto.</p>
+        <div id="timelineEditor">
+          <div class="timeline-entry" data-index="0">
+            <div class="entry-header">
+              <span class="entry-num">1</span>
+              <button class="btn btn-tiny btn-red btn-remove-entry" type="button">Rimuovi</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group"><label>Anno</label><input type="text" data-field="timeline[0].year" value="2019"></div>
+              <div class="form-group"><label>Titolo</label><input type="text" data-field="timeline[0].title" value="Il Primo Incontro"></div>
+              <div class="form-group full-width"><label>Testo</label><textarea data-field="timeline[0].text" rows="2">Un caffè pomeridiano che non doveva durare mezz'ora. Ci siamo guardati negli occhi e il tempo si è fermato.</textarea></div>
+              <div class="form-group full-width">
+                <label>Foto (URL)</label>
+                <div class="image-input">
+                  <input type="url" data-field="timeline[0].image" value="https://images.unsplash.com/photo-1529551739587-e242c564f727?auto=format&fit=crop&w=600&q=80">
+                  <button class="btn btn-small btn-outline-dark btn-upload" type="button">Carica da PC</button>
+                  <input type="file" accept="image/*" class="file-input" data-target="timeline[0].image">
+                </div>
+                <div class="image-preview" data-preview="timeline[0].image"></div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-entry" data-index="1">
+            <div class="entry-header">
+              <span class="entry-num">2</span>
+              <button class="btn btn-tiny btn-red btn-remove-entry" type="button">Rimuovi</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group"><label>Anno</label><input type="text" data-field="timeline[1].year" value="2020"></div>
+              <div class="form-group"><label>Titolo</label><input type="text" data-field="timeline[1].title" value="Il Primo Viaggio Insieme"></div>
+              <div class="form-group full-width"><label>Testo</label><textarea data-field="timeline[1].text" rows="2">La Costiera Amalfitana, il sole, il mare e la consapevolezza che volevamo esplorare il mondo insieme.</textarea></div>
+              <div class="form-group full-width">
+                <label>Foto (URL)</label>
+                <div class="image-input">
+                  <input type="url" data-field="timeline[1].image" value="https://images.unsplash.com/photo-1455587734955-081b22074882?auto=format&fit=crop&w=600&q=80">
+                  <button class="btn btn-small btn-outline-dark btn-upload" type="button">Carica da PC</button>
+                  <input type="file" accept="image/*" class="file-input" data-target="timeline[1].image">
+                </div>
+                <div class="image-preview" data-preview="timeline[1].image"></div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-entry" data-index="2">
+            <div class="entry-header">
+              <span class="entry-num">3</span>
+              <button class="btn btn-tiny btn-red btn-remove-entry" type="button">Rimuovi</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group"><label>Anno</label><input type="text" data-field="timeline[2].year" value="2022"></div>
+              <div class="form-group"><label>Titolo</label><input type="text" data-field="timeline[2].title" value="Ci Siamo Sposati (civilmente)"></div>
+              <div class="form-group full-width"><label>Testo</label><textarea data-field="timeline[2].text" rows="2">Un "sì" intimo davanti ai nostri genitori. Un pranzo semplice, un brindisi con le lacrime agli occhi.</textarea></div>
+              <div class="form-group full-width">
+                <label>Foto (URL)</label>
+                <div class="image-input">
+                  <input type="url" data-field="timeline[2].image" value="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80">
+                  <button class="btn btn-small btn-outline-dark btn-upload" type="button">Carica da PC</button>
+                  <input type="file" accept="image/*" class="file-input" data-target="timeline[2].image">
+                </div>
+                <div class="image-preview" data-preview="timeline[2].image"></div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-entry" data-index="3">
+            <div class="entry-header">
+              <span class="entry-num">4</span>
+              <button class="btn btn-tiny btn-red btn-remove-entry" type="button">Rimuovi</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group"><label>Anno</label><input type="text" data-field="timeline[3].year" value="2024"></div>
+              <div class="form-group"><label>Titolo</label><input type="text" data-field="timeline[3].title" value="La Proposta"></div>
+              <div class="form-group full-width"><label>Testo</label><textarea data-field="timeline[3].text" rows="2">Sotto le stelle, con un anello che racconta la nostra storia. "Vuoi sposarmi davanti a tutti?"</textarea></div>
+              <div class="form-group full-width">
+                <label>Foto (URL)</label>
+                <div class="image-input">
+                  <input type="url" data-field="timeline[3].image" value="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=600&q=80">
+                  <button class="btn btn-small btn-outline-dark btn-upload" type="button">Carica da PC</button>
+                  <input type="file" accept="image/*" class="file-input" data-target="timeline[3].image">
+                </div>
+                <div class="image-preview" data-preview="timeline[3].image"></div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-entry" data-index="4">
+            <div class="entry-header">
+              <span class="entry-num">5</span>
+              <button class="btn btn-tiny btn-red btn-remove-entry" type="button">Rimuovi</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group"><label>Anno</label><input type="text" data-field="timeline[4].year" value="2027"></div>
+              <div class="form-group"><label>Titolo</label><input type="text" data-field="timeline[4].title" value="Il Grande Giorno"></div>
+              <div class="form-group full-width"><label>Testo</label><textarea data-field="timeline[4].text" rows="2">5 Giugno 2027. Il giorno in cui festeggiamo il nostro amore con voi.</textarea></div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-outline-dark btn-add-entry" id="addTimeline" type="button">+ Aggiungi Evento</button>
+      </section>
+
+      <!-- EVENTO -->
+      <section class="admin-section" id="sec-evento">
+        <h2>Info Evento</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nome Chiesa</label>
+            <input type="text" data-field="ceremonyName" value="Chiesa Conventuale Santa Maria Delle Grazie">
+          </div>
+          <div class="form-group">
+            <label>Orario Cerimonia</label>
+            <input type="text" data-field="ceremonyTime" value="ore 15:00">
+          </div>
+          <div class="form-group full-width">
+            <label>Indirizzo Chiesa</label>
+            <input type="text" data-field="ceremonyAddress" value="Via S. Francesco D'Assisi, 45, 80014 Giugliano in Campania (NA)">
+          </div>
+          <div class="form-group full-width">
+            <label>Note Cerimonia</label>
+            <textarea data-field="ceremonyNotes" rows="2">Arrivate 15-20 minuti prima. Il posto è accessibile per chi ha difficoltà motorie.</textarea>
+          </div>
+          <div class="form-group full-width"><hr class="form-divider"></div>
+          <div class="form-group">
+            <label>Nome Location Ricevimento</label>
+            <input type="text" data-field="receptionName" value="Hotel Raito Amalfi Coast">
+          </div>
+          <div class="form-group">
+            <label>Orario Ricevimento</label>
+            <input type="text" data-field="receptionTime" value="Aperitivo ore 18:00 — Cena ore 20:00">
+          </div>
+          <div class="form-group full-width">
+            <label>Indirizzo Ricevimento</label>
+            <input type="text" data-field="receptionAddress" value="Via Nuova Raito, 9, 84019 Vietri sul Mare (SA)">
+          </div>
+          <div class="form-group full-width">
+            <label>Note Ricevimento</label>
+            <textarea data-field="receptionNotes" rows="2">Parcheggio disponibile. Seguite le indicazioni all'ingresso della location.</textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- RSVP -->
+      <section class="admin-section" id="sec-rsvp">
+        <h2>RSVP</h2>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label>Sottotitolo</label>
+            <textarea data-field="rsvpSubtitle" rows="2">Facci sapere se potrai esserci! La tua presenza è il regalo più bello.</textarea>
+          </div>
+        </div>
+        <div class="info-box">
+          <strong>Form RSVP:</strong> Le risposte degli invitati vengono salvate nel browser (localStorage). Puoi vederle ed esportarle dalla sezione "Risposte RSVP" qui sotto.
+        </div>
+        <div class="rsvp-responses" id="rsvpResponses">
+          <h3>Risposte ricevute</h3>
+          <div id="rsvpList"></div>
+        </div>
+      </section>
+
+      <!-- LISTA NOZZE -->
+      <section class="admin-section" id="sec-lista">
+        <h2>Lista Nozze</h2>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label>Messaggio Principale</label>
+            <textarea data-field="listaMessage" rows="3">Il regalo più grande per noi è la vostra presenza. Vedervi festeggiare con noi è tutto ciò che desideriamo.</textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Testo Opzioni</label>
+            <textarea data-field="listaSubtext" rows="2">Per chi volesse fare un pensiero, abbiamo pensato ad alcune opzioni:</textarea>
+          </div>
+          <div class="form-group">
+            <label>Opzione 1 — Titolo</label>
+            <input type="text" data-field="listaOpt1Title" value="Lista Amazon">
+          </div>
+          <div class="form-group">
+            <label>Opzione 1 — Descrizione</label>
+            <input type="text" data-field="listaOpt1Desc" value="Un contributo per la nostra casa nuova">
+          </div>
+          <div class="form-group">
+            <label>Opzione 1 — Link</label>
+            <input type="url" data-field="listaOpt1Link" value="#">
+          </div>
+          <div class="form-group">
+            <label>Opzione 2 — Titolo</label>
+            <input type="text" data-field="listaOpt2Title" value="Luna di Miele">
+          </div>
+          <div class="form-group">
+            <label>Opzione 2 — Descrizione</label>
+            <input type="text" data-field="listaOpt2Desc" value="Un contributo per il nostro viaggio da sogno">
+          </div>
+          <div class="form-group">
+            <label>Opzione 2 — Link</label>
+            <input type="url" data-field="listaOpt2Link" value="#">
+          </div>
+          <div class="form-group">
+            <label>Opzione 3 — Titolo</label>
+            <input type="text" data-field="listaOpt3Title" value="Bomboniera Solidale">
+          </div>
+          <div class="form-group">
+            <label>Opzione 3 — Descrizione</label>
+            <input type="text" data-field="listaOpt3Desc" value="Invece della bomboniera, una donazione a un'associazione che ci sta a cuore">
+          </div>
+          <div class="form-group">
+            <label>Opzione 3 — Link</label>
+            <input type="url" data-field="listaOpt3Link" value="#">
+          </div>
+        </div>
+      </section>
+
+      <!-- DRESS CODE -->
+      <section class="admin-section" id="sec-dresscode">
+        <h2>Dress Code</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Codice Abbigliamento</label>
+            <input type="text" data-field="dresscodeLevel" value="Semi-formale">
+          </div>
+          <div class="form-group full-width">
+            <label>Descrizione</label>
+            <textarea data-field="dresscodeDesc" rows="2">Vi invitiamo a vestirevi in modo elegante ma comodo. La palette cromatica del matrimonio comprende tonalità di rosa antico, bianco e oro.</textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Consiglio 1 — Titolo</label>
+            <input type="text" data-field="dressTip1Title" value="Cerimonia in Chiesa">
+          </div>
+          <div class="form-group full-width">
+            <label>Consiglio 1 — Testo</label>
+            <textarea data-field="dressTip1Text" rows="2">Spalle coperte per le signore, abiti che coprano le ginocchia per tutti. Evitate jeans e sneakers.</textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Consiglio 2 — Titolo</label>
+            <input type="text" data-field="dressTip2Title" value="Ricevimento">
+          </div>
+          <div class="form-group full-width">
+            <label>Consiglio 2 — Testo</label>
+            <textarea data-field="dressTip2Text" rows="2">Se il ricevimento è all'aperto, scarpe comode per erba e ghiaia. Portate un coprispalla per la sera.</textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Consiglio 3 — Titolo</label>
+            <input type="text" data-field="dressTip3Title" value="Consiglio pratico">
+          </div>
+          <div class="form-group full-width">
+            <label>Consiglio 3 — Testo</label>
+            <textarea data-field="dressTip3Text" rows="2">Prevedete un ombrello elegante nel caso di pioggia.</textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>Note Fiori</label>
+            <textarea data-field="dressFlowers" rows="2">Se preferite un contributo ai fiori invece di portare mazzi, fatecelo sapere con garbo.</textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERIA -->
+      <section class="admin-section" id="sec-galleria">
+        <h2>Galleria</h2>
+        <p class="section-desc">Gestisci le foto della galleria. Ogni foto ha un URL e un testo alternativo.</p>
+        <div id="galleryEditor">
+          <div class="gallery-entry" data-index="0">
+            <div class="entry-header">
+              <span class="entry-num">1</span>
+              <label class="checkbox-label"><input type="checkbox" data-field="gallery[0].wide"> Larga</label>
+              <button class="btn btn-tiny btn-red btn-remove-gallery" type="button">Rimuovi</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label>URL Immagine</label>
+                <div class="image-input">
+                  <input type="url" data-field="gallery[0].src" value="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80">
+                  <button class="btn btn-small btn-outline-dark btn-upload" type="button">Carica da PC</button>
+                  <input type="file" accept="image/*" class="file-input" data-target="gallery[0].src">
+                </div>
+                <div class="image-preview" data-preview="gallery[0].src"></div>
+              </div>
+              <div class="form-group full-width">
+                <label>Testo Alternativo</label>
+                <input type="text" data-field="gallery[0].alt" value="Coppia al tramonto">
+              </div>
+            </div>
+          </div>
+          <div class="gallery-entry" data-index="1">
+            <div class="entry-header">
+              <span class="entry-num">2</span>
+              <label class="checkbox-label"><input type="checkbox" data-field="gallery[1].wide"> Larga</label>
+              <button class="btn btn-tiny btn-red btn-remove-gallery" type="button">Rimuovi</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label>URL Immagine</label>
+                <div class="image-input">
+                  <input type="url" data-field="gallery[1].src" value="https://images.unsplash.com/photo-1529634597503-139d3726fed5?auto=format&fit=crop&w=600&q=80">
+                  <button class="btn btn-small btn-outline-dark btn-upload" type="button">Carica da PC</button>
+                  <input type="file" accept="image/*" class="file-input" data-target="gallery[1].src">
+                </div>
+                <div class="image-preview" data-preview="gallery[1].src"></div>
+              </div>
+              <div class="form-group full-width">
+                <label>Testo Alternativo</label>
+                <input type="text" data-field="gallery[1].alt" value="Anelli nuziali">
+              </div>
+            </div>
+          </div>
+          <div class="gallery-entry" data-index="2">
+            <div class="entry-header">
+              <span class="entry-num">3</span>
+              <label class="checkbox-label"><input type="checkbox" data-field="gallery[2].wide"> Larga</label>
+              <button class="btn btn-tiny btn-red btn-remove-gallery" type="button">Rimuovi</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label>URL Immagine</label>
+                <div class="image-input">
+                  <input type="url" data-field="gallery[2].src" value="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80">
+                  <button class="btn btn-small btn-outline-dark btn-upload" type="button">Carica da PC</button>
+                  <input type="file" accept="image/*" class="file-input" data-target="gallery[2].src">
+                </div>
+                <div class="image-preview" data-preview="gallery[2].src"></div>
+              </div>
+              <div class="form-group full-width">
+                <label>Testo Alternativo</label>
+                <input type="text" data-field="gallery[2].alt" value="Momento romantico">
+              </div>
+            </div>
+          </div>
+          <div class="gallery-entry" data-index="3">
+            <div class="entry-header">
+              <span class="entry-num">4</span>
+              <label class="checkbox-label"><input type="checkbox" data-field="gallery[3].wide"> Larga</label>
+              <button class="btn btn-tiny btn-red btn-remove-gallery" type="button">Rimuovi</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label>URL Immagine</label>
+                <div class="image-input">
+                  <input type="url" data-field="gallery[3].src" value="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=600&q=80">
+                  <button class="btn btn-small btn-outline-dark btn-upload" type="button">Carica da PC</button>
+                  <input type="file" accept="image/*" class="file-input" data-target="gallery[3].src">
+                </div>
+                <div class="image-preview" data-preview="gallery[3].src"></div>
+              </div>
+              <div class="form-group full-width">
+                <label>Testo Alternativo</label>
+                <input type="text" data-field="gallery[3].alt" value="Location matrimonio">
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-outline-dark btn-add-entry" id="addGallery" type="button">+ Aggiungi Foto</button>
+      </section>
+
+      <!-- FAQ -->
+      <section class="admin-section" id="sec-faq">
+        <h2>FAQ</h2>
+        <p class="section-desc">Modifica le domande frequenti.</p>
+        <div id="faqEditor">
+          <div class="faq-entry" data-index="0">
+            <div class="entry-header">
+              <span class="entry-num">1</span>
+              <button class="btn btn-tiny btn-red btn-remove-faq" type="button">Rimuovi</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group full-width"><label>Domanda</label><input type="text" data-field="faq[0].q" value="Entro quando devo confermare la presenza?"></div>
+              <div class="form-group full-width"><label>Risposta</label><textarea data-field="faq[0].a" rows="2">Vi preghiamo di confermare entro il 15 Aprile 2027 per darci il tempo di organizzare ogni dettaglio.</textarea></div>
+            </div>
+          </div>
+          <div class="faq-entry" data-index="1">
+            <div class="entry-header">
+              <span class="entry-num">2</span>
+              <button class="btn btn-tiny btn-red btn-remove-faq" type="button">Rimuovi</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group full-width"><label>Domanda</label><input type="text" data-field="faq[1].q" value="C'è una lista nozze? Dove posso trovarla?"></div>
+              <div class="form-group full-width"><label>Risposta</label><textarea data-field="faq[1].a" rows="2">Sì! La trovi nella sezione Lista Nozze del sito. Il regalo più bello è la vostra presenza.</textarea></div>
+            </div>
+          </div>
+          <div class="faq-entry" data-index="2">
+            <div class="entry-header">
+              <span class="entry-num">3</span>
+              <button class="btn btn-tiny btn-red btn-remove-faq" type="button">Rimuovi</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group full-width"><label>Domanda</label><input type="text" data-field="faq[2].q" value="I bambini sono invitati?"></div>
+              <div class="form-group full-width"><label>Risposta</label><textarea data-field="faq[2].a" rows="2">Assolutamente sì! I bambini sono i benvenuti. Non vediamo l'ora di festeggiare con tutta la famiglia.</textarea></div>
+            </div>
+          </div>
+          <div class="faq-entry" data-index="3">
+            <div class="entry-header">
+              <span class="entry-num">4</span>
+              <button class="btn btn-tiny btn-red btn-remove-faq" type="button">Rimuovi</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group full-width"><label>Domanda</label><input type="text" data-field="faq[3].q" value="Posso portare un accompagnatore?"></div>
+              <div class="form-group full-width"><label>Risposta</label><textarea data-field="faq[3].a" rows="2">Certo! Nel form RSVP potrai indicare il nome del tuo accompagnatore.</textarea></div>
+            </div>
+          </div>
+          <div class="faq-entry" data-index="4">
+            <div class="entry-header">
+              <span class="entry-num">5</span>
+              <button class="btn btn-tiny btn-red btn-remove-faq" type="button">Rimuovi</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group full-width"><label>Domanda</label><input type="text" data-field="faq[4].q" value="Ci sono hotel convenzionati?"></div>
+              <div class="form-group full-width"><label>Risposta</label><textarea data-field="faq[4].a" rows="2">Per i dettagli sugli alloggi, contattateci per consigli personalizzati nella zona di Vietri sul Mare.</textarea></div>
+            </div>
+          </div>
+          <div class="faq-entry" data-index="5">
+            <div class="entry-header">
+              <span class="entry-num">6</span>
+              <button class="btn btn-tiny btn-red btn-remove-faq" type="button">Rimuovi</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group full-width"><label>Domanda</label><input type="text" data-field="faq[5].q" value="Come arrivo alla location?"></div>
+              <div class="form-group full-width"><label>Risposta</label><textarea data-field="faq[5].a" rows="2">Le mappe con gli indirizzi esatti sono nella sezione Info Evento. Per entrambe le location c'è parcheggio.</textarea></div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-outline-dark btn-add-entry" id="addFaq" type="button">+ Aggiungi Domanda</button>
+      </section>
+
+      <!-- DORMIRE -->
+      <section class="admin-section" id="sec-dormire">
+        <h2>Dove Dormire</h2>
+        <div id="hotelEditor">
+          <div class="hotel-entry" data-index="0">
+            <div class="entry-header">
+              <span class="entry-num">1</span>
+              <button class="btn btn-tiny btn-red btn-remove-hotel" type="button">Rimuovi</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group"><label>Nome Hotel</label><input type="text" data-field="hotels[0].name" value="Hotel Raito"></div>
+              <div class="form-group"><label>Indirizzo</label><input type="text" data-field="hotels[0].address" value="Via Nuova Raito, 9 — Vietri sul Mare"></div>
+              <div class="form-group full-width"><label>Note</label><input type="text" data-field="hotels[0].note" value="Location del ricevimento — camere riservate"></div>
+              <div class="form-group full-width">
+                <label>Foto (URL)</label>
+                <div class="image-input">
+                  <input type="url" data-field="hotels[0].image" value="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80">
+                  <button class="btn btn-small btn-outline-dark btn-upload" type="button">Carica da PC</button>
+                  <input type="file" accept="image/*" class="file-input" data-target="hotels[0].image">
+                </div>
+                <div class="image-preview" data-preview="hotels[0].image"></div>
+              </div>
+            </div>
+          </div>
+          <div class="hotel-entry" data-index="1">
+            <div class="entry-header">
+              <span class="entry-num">2</span>
+              <button class="btn btn-tiny btn-red btn-remove-hotel" type="button">Rimuovi</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group"><label>Nome Hotel</label><input type="text" data-field="hotels[1].name" value="B&B La Costiera"></div>
+              <div class="form-group"><label>Indirizzo</label><input type="text" data-field="hotels[1].address" value="Via Roma, 22 — Vietri sul Mare"></div>
+              <div class="form-group full-width"><label>Note</label><input type="text" data-field="hotels[1].note" value="A 5 minuti dalla chiesa — colazione inclusa"></div>
+              <div class="form-group full-width">
+                <label>Foto (URL)</label>
+                <div class="image-input">
+                  <input type="url" data-field="hotels[1].image" value="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=600&q=80">
+                  <button class="btn btn-small btn-outline-dark btn-upload" type="button">Carica da PC</button>
+                  <input type="file" accept="image/*" class="file-input" data-target="hotels[1].image">
+                </div>
+                <div class="image-preview" data-preview="hotels[1].image"></div>
+              </div>
+            </div>
+          </div>
+          <div class="hotel-entry" data-index="2">
+            <div class="entry-header">
+              <span class="entry-num">3</span>
+              <button class="btn btn-tiny btn-red btn-remove-hotel" type="button">Rimuovi</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group"><label>Nome Hotel</label><input type="text" data-field="hotels[2].name" value="Agriturismo Il Bosco"></div>
+              <div class="form-group"><label>Indirizzo</label><input type="text" data-field="hotels[2].address" value="Località Fertilia — Giugliano in Campania"></div>
+              <div class="form-group full-width"><label>Note</label><input type="text" data-field="hotels[2].note" value="Vista panoramica — ideale per famiglie"></div>
+              <div class="form-group full-width">
+                <label>Foto (URL)</label>
+                <div class="image-input">
+                  <input type="url" data-field="hotels[2].image" value="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=600&q=80">
+                  <button class="btn btn-small btn-outline-dark btn-upload" type="button">Carica da PC</button>
+                  <input type="file" accept="image/*" class="file-input" data-target="hotels[2].image">
+                </div>
+                <div class="image-preview" data-preview="hotels[2].image"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-outline-dark btn-add-entry" id="addHotel" type="button">+ Aggiungi Hotel</button>
+      </section>
+
+      <!-- CONTATTI -->
+      <section class="admin-section" id="sec-contatti">
+        <h2>Contatti</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" data-field="contactEmail" value="ludovicaepepp@matrimonio.it">
+          </div>
+          <div class="form-group">
+            <label>Telefono</label>
+            <input type="tel" data-field="contactPhone" value="+39 333 123 4567">
+          </div>
+          <div class="form-group">
+            <label>Nome Contatto Telefonico</label>
+            <input type="text" data-field="contactPhoneName" value="Ludovica">
+          </div>
+          <div class="form-group">
+            <label>Link WhatsApp</label>
+            <input type="url" data-field="contactWhatsApp" value="https://wa.me/393331234567">
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <section class="admin-section" id="sec-footer">
+        <h2>Footer</h2>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label>Tagline</label>
+            <input type="text" data-field="footerTagline" value="Insieme per sempre">
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
